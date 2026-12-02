@@ -1,0 +1,78 @@
+@php
+
+    /*
+    |--------------------------------------------------------------------------
+    | Orden alfabético por apellidos
+    |--------------------------------------------------------------------------
+    |
+    | Orden utilizado:
+    | 1. Apellido paterno
+    | 2. Apellido materno
+    | 3. Nombre(s)
+    |
+    */
+
+    $claveOrdenPersona =
+        function ($persona): string {
+
+            if (!$persona) {
+                return '';
+            }
+
+            $nombre = trim(
+                ($persona->apellido_paterno ?? '')
+                . ' '
+                . ($persona->apellido_materno ?? '')
+                . ' '
+                . ($persona->nombres ?? '')
+            );
+
+            return \Illuminate\Support\Str::lower(
+                \Illuminate\Support\Str::ascii(
+                    $nombre
+                )
+            );
+        };
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Candidatos ordenados
+    |--------------------------------------------------------------------------
+    */
+
+    $candidatosOrdenados =
+        $candidatos
+            ->sortBy(
+                function ($persona) use (
+                    $claveOrdenPersona
+                ) {
+                    return $claveOrdenPersona(
+                        $persona
+                    );
+                }
+            )
+            ->values();
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Participantes del grupo ordenados
+    |--------------------------------------------------------------------------
+    */
+
+    $participantesOrdenados =
+        $grupo
+            ->participantes
+            ->sortBy(
+                function ($participante) use (
+                    $claveOrdenPersona
+                ) {
+                    return $claveOrdenPersona(
+                        $participante->persona
+                    );
+                }
+            )
+            ->values();
+
+@endphp
