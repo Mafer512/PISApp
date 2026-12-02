@@ -33,6 +33,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'rol' => VerificarRol::class,
         ]);
 
+        // Hosting con proxy inverso (Render, etc.): confiar en sus cabeceras
+        // X-Forwarded-* solo si se configura TRUSTED_PROXIES (p. ej. "*").
+        if ($proxies = env('TRUSTED_PROXIES')) {
+            $middleware->trustProxies(at: $proxies === '*' ? '*' : explode(',', $proxies));
+        }
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
