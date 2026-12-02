@@ -514,27 +514,10 @@ Route::middleware(['auth', 'rol:administrador'])->group(function () {
         ->whereNumber('cursoProgramado')
         ->name('grupos.documentacion.anexo-a.word');
 
-    Route::get(
-        '/grupos/{grupo}/cursos/{cursoProgramado}/documentacion/oficio-inicio',
-        [
-            \App\Http\Controllers\DocumentacionGrupoController::class,
-            'oficioInicio',
-        ]
-    )
-        ->whereNumber('grupo')
-        ->whereNumber('cursoProgramado')
-        ->name('grupos.documentacion.oficio-inicio');
-
-    Route::get(
-        '/grupos/{grupo}/cursos/{cursoProgramado}/documentacion/anexo-a',
-        [
-            \App\Http\Controllers\DocumentacionGrupoController::class,
-            'anexoA',
-        ]
-    )
-        ->whereNumber('grupo')
-        ->whereNumber('cursoProgramado')
-        ->name('grupos.documentacion.anexo-a');
+    // Las rutas "oficio-inicio" y "anexo-a" (HTML) se retiraron: apuntaban a
+    // métodos que no existen en DocumentacionGrupoController (error 500) y
+    // ninguna vista las enlazaba. El Anexo A se descarga en Word con la ruta
+    // anterior.
 
     /*
     |--------------------------------------------------------------------------
