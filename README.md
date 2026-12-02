@@ -1,58 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PISApp
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema de gestión de capacitación (Laravel 13, PHP 8.4): personal, cursos y planes de formación, grupos, instructores, horarios, listas de asistencia (Anexo E), resultados, constancias, vigencias y reportes. Incluye un Portal del Instructor.
 
-## About Laravel
+> Lee también [ENTREGA_EMPRESA_LEER_PRIMERO.md](ENTREGA_EMPRESA_LEER_PRIMERO.md): describe el alcance y las restricciones de la entrega original. El primer commit del repositorio conserva esa entrega sin modificaciones (`SHA256_ARCHIVOS.txt` corresponde a ese commit).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Arquitectura de despliegue
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Pieza | Servicio |
+|---|---|
+| Aplicación (PHP + Apache, imagen Docker) | Render — [`render.yaml`](render.yaml), [`Dockerfile`](Dockerfile) |
+| Base de datos PostgreSQL | Supabase |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Al arrancar, el contenedor ejecuta las migraciones, carga los catálogos iniciales **solo si la base está vacía** y crea el administrador definido en `ADMIN_EMAIL` / `ADMIN_PASSWORD` (si ya existe, no lo modifica). Esto se controla con `RUN_MIGRATIONS=true`; para una base institucional existente déjalo en `false` y que TI ejecute las migraciones manualmente.
 
-## Learning Laravel
+## Desplegar
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. **Supabase**: crea un proyecto y copia la cadena de conexión **Session pooler** (Connect → Session pooler, puerto 5432, compatible con IPv4):
+   `postgresql://postgres.<ref>:<contraseña>@aws-0-<región>.pooler.supabase.com:5432/postgres`
+   Si la contraseña tiene caracteres especiales, codifícalos para URL (`@` → `%40`, `#` → `%23`, etc.).
+2. **Render**: New → Blueprint → selecciona este repositorio. Captura las variables secretas:
+   - `APP_KEY`: genérala con `php artisan key:generate --show` (formato `base64:...`).
+   - `APP_URL`: la URL que asigna Render (p. ej. `https://pisapp.onrender.com`).
+   - `DB_URL`: la cadena del paso 1.
+   - `ADMIN_EMAIL` y `ADMIN_PASSWORD` (mínimo 8 caracteres).
+3. Al terminar el despliegue, abre `APP_URL/up` (debe responder 200) y entra con el administrador.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+En el plan gratuito de Render el servicio se suspende tras 15 minutos sin uso; la primera visita posterior tarda alrededor de un minuto. El disco del contenedor no es persistente: los archivos subidos a `storage/` se pierden al redesplegar (los datos en Supabase no).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Configuración inicial obligatoria (una sola vez)
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+La entrega no trae numeración oficial. Un responsable debe definirla con datos autorizados; ambos comandos se niegan a reiniciar o sobrescribir contadores ya usados.
 
 ```bash
-composer require laravel/boost --dev
+# Próximo número de grupo REC e INI  →  códigos AIFA/<n>/INI/<ddmmaaaa>/NLU
+php artisan pisapp:grupos:configurar-consecutivo <proximo_REC> <proximo_INI>
 
-php artisan boost:install
+# Series de folios de listas de asistencia del año  →  AIFA/<n>/INI/<ddmmaaaa>/MEX
+php artisan pisapp:folios:configurar-serie <año> <proximo_INI> <proximo_REC>
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+En Render se ejecutan desde la pestaña **Shell** del servicio.
 
-## Contributing
+Otros comandos:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan pisapp:admin correo@dominio --password=... [--actualizar]   # crear o restablecer administrador
+php artisan pisapp:instructor-acceso <instructor_id> correo --password=...  # cuenta del Portal del Instructor
+```
 
-## Code of Conduct
+Para asignar instructores, los cursos deben tener clasificación AVSEC (`niveles_avsec`, `curso_nivel_avsec`) y los instructores certificaciones vigentes (`certificaciones_instructor`). Esos datos deben venir del catálogo institucional validado; la aplicación no los inventa ni los captura.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Desarrollo local
 
-## Security Vulnerabilities
+```bash
+composer install
+cp .env.example .env          # ajusta DB_* (o usa DB_CONNECTION=sqlite)
+php artisan key:generate
+php artisan migrate
+php artisan pisapp:catalogos-iniciales
+php artisan pisapp:admin admin@pisapp.local --password=CambiaEsto123
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Verificar que el sistema funciona
 
-## License
+```bash
+php artisan test
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+La suite ([`tests/`](tests/)) recorre, sobre una base limpia: inicio de sesión y permisos por rol, todas las pantallas administrativas, alta de personas e instructor, creación de grupo con su código, inscripción de participantes, captura de horarios, habilitación y asignación de instructor, lista de asistencia con folio y PDF, Anexo A en Word, captura de calificaciones, constancia y Portal del Instructor. También comprueba que en PostgreSQL las búsquedas no distingan mayúsculas.
+
+Para correrla contra PostgreSQL/Supabase **sin tocar los datos reales**, usa un esquema aparte: las pruebas borran y recrean solo los esquemas del `search_path`.
+
+```bash
+# crea antes el esquema: CREATE SCHEMA pisapp_pruebas;
+DB_CONNECTION=pgsql DB_URL="postgresql://..." DB_SEARCH_PATH=pisapp_pruebas php artisan test
+```
+
+Revisión manual sugerida tras desplegar: entrar como administrador → Personas (alta y búsqueda) → Instructores → Grupos → Nuevo grupo → agregar participantes → capturar horarios → Lista de asistencia → Reportes y Vigencias.
+
+## Cambios respecto a la entrega del 26/11/2026
+
+- **PostgreSQL / Supabase**: conexión `pgsql` con búsquedas `LIKE` insensibles a mayúsculas como en MySQL (`app/Database/`), `DB_SEARCH_PATH` configurable, soporte de proxy HTTPS (`TRUSTED_PROXIES`, `APP_FORCE_HTTPS`).
+- **Migración nueva no destructiva** `2026_12_02_000001_…`: crea `habilitaciones_instructor`, `autorizaciones_aeroportuarias_instructor` y las columnas `certificaciones_instructor.nivel_avsec` / `fecha_inicio_vigencia`, que el código de elegibilidad de instructores consultaba pero ninguna migración creaba (error 500 al cargar niveles AVSEC).
+- **Rutas retiradas**: `grupos.documentacion.oficio-inicio` y `grupos.documentacion.anexo-a` apuntaban a métodos inexistentes (error 500) y ninguna vista las enlazaba.
+- **Comandos nuevos**: `pisapp:admin`, `pisapp:instructor-acceso`, `pisapp:catalogos-iniciales`, `pisapp:folios:configurar-serie`.
+- **Despliegue**: `Dockerfile`, `docker/`, `render.yaml`, `.dockerignore`.
+- **Pruebas**: `tests/` con la suite descrita arriba.
+
+### Pendientes conocidos (requieren decisión institucional)
+
+- **Horarios automáticos**: el generador usa una jornada fija de 08:00 a 16:00. Con las duraciones de `config/duraciones_capacitacion.php` y los días del plan sembrado, algunos cursos no caben (p. ej. Tronco Común inicial: 16 h 25 min en 2 días hábiles = máximo 16 h). La captura manual de horarios sí funciona. Hay que confirmar la jornada oficial o los días por curso.
+- **Oficio de inicio**: la ruta existía, pero su implementación nunca se entregó.
+- **Archivos privados** (listas Excel guardadas, constancias) en disco local del contenedor: para conservarlos entre despliegues conviene un almacenamiento persistente (p. ej. Supabase Storage).
