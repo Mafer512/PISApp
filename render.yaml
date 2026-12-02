@@ -17,10 +17,9 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
-      - key: APP_KEY            # base64:... generado con "php artisan key:generate --show"
-        sync: false
-      - key: APP_URL            # URL pública que asigna Render, p. ej. https://pisapp.onrender.com
-        sync: false
+      - key: APP_KEY            # Render genera 256 bits aleatorios; start.sh agrega el prefijo base64:
+        generateValue: true
+      # APP_URL se toma de RENDER_EXTERNAL_URL (la URL pública del servicio).
       - key: APP_FORCE_HTTPS
         value: "true"
       - key: TRUSTED_PROXIES
@@ -63,4 +62,15 @@ services:
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
+        sync: false
+
+      # Numeración inicial (opcional, se aplica una sola vez). Para un entorno de
+      # pruebas puede ser 1; en producción, los números oficiales autorizados.
+      - key: PISAPP_CONSECUTIVO_REC   # próximo grupo recurrente
+        sync: false
+      - key: PISAPP_CONSECUTIVO_INI   # próximo grupo inicial
+        sync: false
+      - key: PISAPP_FOLIO_INI         # próximo folio de lista de asistencia INI (año actual y siguiente)
+        sync: false
+      - key: PISAPP_FOLIO_REC         # próximo folio de lista de asistencia REC
         sync: false

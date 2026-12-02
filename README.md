@@ -15,15 +15,16 @@ Al arrancar, el contenedor ejecuta las migraciones, carga los catálogos inicial
 
 ## Desplegar
 
-1. **Supabase**: crea un proyecto y copia la cadena de conexión **Session pooler** (Connect → Session pooler, puerto 5432, compatible con IPv4):
+1. **Supabase**: crea un proyecto (región *East US (North Virginia)*, la más cercana al servidor de Render) y copia la cadena de conexión **Session pooler** (botón *Connect* → *Session pooler*, puerto 5432, compatible con IPv4):
    `postgresql://postgres.<ref>:<contraseña>@aws-0-<región>.pooler.supabase.com:5432/postgres`
    Si la contraseña tiene caracteres especiales, codifícalos para URL (`@` → `%40`, `#` → `%23`, etc.).
-2. **Render**: New → Blueprint → selecciona este repositorio. Captura las variables secretas:
-   - `APP_KEY`: genérala con `php artisan key:generate --show` (formato `base64:...`).
-   - `APP_URL`: la URL que asigna Render (p. ej. `https://pisapp.onrender.com`).
+2. **Render**: *New* → *Blueprint* → selecciona este repositorio. Render pedirá:
    - `DB_URL`: la cadena del paso 1.
    - `ADMIN_EMAIL` y `ADMIN_PASSWORD` (mínimo 8 caracteres).
-3. Al terminar el despliegue, abre `APP_URL/up` (debe responder 200) y entra con el administrador.
+   - `PISAPP_CONSECUTIVO_REC`, `PISAPP_CONSECUTIVO_INI`, `PISAPP_FOLIO_INI`, `PISAPP_FOLIO_REC`: próximo número de grupo y de folio por modalidad (ver abajo). Para un entorno de pruebas puede ser `1`.
+
+   `APP_KEY` la genera Render y `APP_URL` se toma de la URL pública del servicio.
+3. Al terminar el despliegue, abre `https://<servicio>.onrender.com/up` (debe responder 200) y entra con el administrador.
 
 En el plan gratuito de Render el servicio se suspende tras 15 minutos sin uso; la primera visita posterior tarda alrededor de un minuto. El disco del contenedor no es persistente: los archivos subidos a `storage/` se pierden al redesplegar (los datos en Supabase no).
 
@@ -39,7 +40,7 @@ php artisan pisapp:grupos:configurar-consecutivo <proximo_REC> <proximo_INI>
 php artisan pisapp:folios:configurar-serie <año> <proximo_INI> <proximo_REC>
 ```
 
-En Render se ejecutan desde la pestaña **Shell** del servicio.
+En Render (el plan gratuito no tiene consola) se configuran con las variables `PISAPP_CONSECUTIVO_REC`, `PISAPP_CONSECUTIVO_INI`, `PISAPP_FOLIO_INI` y `PISAPP_FOLIO_REC`: el contenedor las aplica al arrancar (folios del año actual y el siguiente) y, una vez en uso, no las vuelve a cambiar.
 
 Otros comandos:
 

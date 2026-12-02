@@ -18,6 +18,7 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
     && printf 'ServerTokens Prod\nServerSignature Off\n' > /etc/apache2/conf-enabled/pisapp-security.conf
 
 COPY docker/php.ini /usr/local/etc/php/conf.d/pisapp.ini
+COPY docker/apache-mpm.conf /etc/apache2/conf-enabled/pisapp-mpm.conf
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
