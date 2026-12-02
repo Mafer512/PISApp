@@ -25,3 +25,14 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Contenido generado en tiempo de ejecución (se conservan solo los .gitkeep)
+/storage/logs/*
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/app/private/*
+/storage/app/public/*
+!/storage/**/.gitkeep
+/bootstrap/cache/*.php

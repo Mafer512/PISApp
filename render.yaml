@@ -1,0 +1,66 @@
+# Blueprint de Render para PISApp (https://render.com/docs/blueprint-spec).
+# Render construye la imagen con el Dockerfile y la conecta a Supabase.
+# Las variables marcadas con "sync: false" se capturan en el panel de Render
+# al crear el Blueprint (son secretos y no se guardan en el repositorio).
+services:
+  - type: web
+    name: pisapp
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: PISApp
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY            # base64:... generado con "php artisan key:generate --show"
+        sync: false
+      - key: APP_URL            # URL pública que asigna Render, p. ej. https://pisapp.onrender.com
+        sync: false
+      - key: APP_FORCE_HTTPS
+        value: "true"
+      - key: TRUSTED_PROXIES
+        value: "*"
+      - key: APP_LOCALE
+        value: es
+      - key: APP_FALLBACK_LOCALE
+        value: es
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+
+      # Supabase: cadena "Session pooler" (puerto 5432, compatible con IPv4).
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL             # postgresql://postgres.<ref>:<contraseña>@aws-0-<región>.pooler.supabase.com:5432/postgres
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: local
+      - key: MAIL_MAILER
+        value: log
+      - key: PISAPP_HORAS_DEMO
+        value: "false"
+
+      # Base nueva: migrar, cargar catálogos y crear el administrador al arrancar.
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
