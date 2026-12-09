@@ -1,0 +1,155 @@
+/* Extraído de resources/views/personas/create.blade.php */
+    .form-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+        max-width: 1200px;
+    }
+
+    .form-section {
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .form-grid-three {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .field-full {
+        grid-column: 1 / -1;
+    }
+
+    .field label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #374151;
+    }
+
+    .required {
+        color: #b91c1c;
+    }
+
+    .optional {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .field input,
+    .field select {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 7px;
+        background: white;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    .field input:focus,
+    .field select:focus {
+        outline: none;
+        border-color: #475569;
+        box-shadow:
+            0 0 0 2px rgba(71, 85, 105, 0.12);
+    }
+
+    .help-text {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .field-error {
+        color: #b91c1c;
+        font-size: 12px;
+    }
+
+    .error-box {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        border-radius: 9px;
+        padding: 16px 18px;
+        margin-bottom: 22px;
+    }
+
+    .error-box strong {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .error-box ul {
+        padding-left: 20px;
+    }
+
+    .warning-box {
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        color: #92400e;
+        padding: 16px 18px;
+        border-radius: 9px;
+        margin-bottom: 22px;
+    }
+
+    .warning-box strong {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 16px;
+    }
+
+    .warning-box p {
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .warning-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    @media (max-width: 900px) {
+        .form-grid,
+        .form-grid-three {
+            grid-template-columns: 1fr;
+        }
+
+        .field-full {
+            grid-column: auto;
+        }
+    }

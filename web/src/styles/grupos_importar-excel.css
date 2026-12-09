@@ -1,0 +1,33 @@
+/* Extraído de resources/views/grupos/importar-excel.blade.php */
+    .excel-grupos { max-width: 1450px; margin: 0 auto; color:#233044; }
+    .excel-grupos h2 { font-size:23px; margin:0 0 9px; color:#251a25; }
+    .excel-grupos h3 { font-size:18px; margin:0 0 15px; color:#251a25; }
+    .excel-grupos .sub { font-size:14px; line-height:1.6; color:#64748b; }
+    .excel-grupos .panel { background:#fff; border:1px solid #e5e7eb; border-radius:15px; padding:23px; margin:16px 0; }
+    .excel-grupos .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr)); gap:14px; }
+    .excel-grupos .field { display:flex; flex-direction:column; gap:7px; font-size:13px; font-weight:700; }
+    .excel-grupos .field input,.excel-grupos .field select,.excel-grupos .field textarea { box-sizing:border-box; width:100%; background:#fff; color:#1f2937; border:1px solid #cbd5e1; border-radius:9px; padding:11px; }
+    .excel-grupos .field textarea { min-height:75px; resize:vertical; }
+    .excel-grupos .actions { margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    .excel-grupos .btn { display:inline-block; text-decoration:none; cursor:pointer; font-size:13px; font-weight:700; padding:11px 16px; background:#4b1830; color:#fff; border:1px solid #4b1830; border-radius:9px; }
+    .excel-grupos .btn.alt { background:#fff; color:#4b1830; border-color:#dacbd1; }
+    .excel-grupos .btn:disabled { cursor:not-allowed; opacity:.5; }
+    .excel-grupos .metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    .excel-grupos .metric { border:1px solid #e5e7eb; border-radius:10px; background:#f8fafc; padding:14px; }
+    .excel-grupos .metric strong { font-size:26px; color:#4b1830; display:block; }
+    .excel-grupos .metric span { color:#64748b; font-size:12px; }
+    .excel-grupos .notice { background:#fff8e8; border:1px solid #f5dfa9; color:#805100; border-radius:10px; padding:13px 16px; margin:14px 0; font-size:13px; line-height:1.65; }
+    .excel-grupos .error { color:#9b1c1c; background:#fff1f2; border:1px solid #fecaca; border-radius:10px; padding:13px 16px; margin:12px 0; }
+    .excel-grupos .success { color:#14532d; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:13px 16px; margin:12px 0; }
+    .excel-grupos .small { color:#64748b; font-size:12px; line-height:1.5; }
+    .excel-grupos .tags span { display:inline-block; background:#f5e9ee; color:#4b1830; padding:6px 10px; margin:3px 5px 3px 0; border-radius:8px; font-size:12px; font-weight:700; }
+    .excel-grupos .scroll { overflow-x:auto; }
+    .excel-grupos table { border-collapse:collapse; width:100%; min-width:940px; font-size:13px; }
+    .excel-grupos th,.excel-grupos td { padding:12px 9px; text-align:left; border-bottom:1px solid #ede7eb; vertical-align:top; }
+    .excel-grupos th { background:#f9f5f6; color:#5e5660; }
+    .excel-grupos .ok { color:#166534; font-weight:750; }
+    .excel-grupos .warn { color:#92400e; font-weight:650; }
+    .excel-grupos .divider { height:1px; background:#ece7eb; margin:20px 0; }
+    .excel-grupos .step { display:inline-block; background:#f4e8ed; color:#4b1830; border-radius:6px; padding:4px 9px; font-size:12px; font-weight:800; }
+    .excel-grupos .preview-info { display:flex; flex-wrap:wrap; gap:12px; background:#f8fafc; border-radius:9px; padding:12px; margin:10px 0; }
+    .excel-grupos .preview-info > span { font-size:13px; }

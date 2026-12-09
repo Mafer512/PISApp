@@ -1,0 +1,372 @@
+/* Estilos de la plantilla principal (resources/views/layouts/app.blade.php) */
+
+        /* Perfil de usuario PISApp */
+
+        .pisapp-user-menu {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .pisapp-user-menu summary {
+            list-style: none;
+        }
+
+        .pisapp-user-menu summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .pisapp-user-avatar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            border: 2px solid rgba(75, 24, 48, 0.12);
+            border-radius: 50%;
+            background: #4b1830;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pisapp-user-avatar:hover,
+        .pisapp-user-menu[open] .pisapp-user-avatar {
+            background: #682741;
+        }
+
+        .pisapp-user-avatar:focus-visible {
+            outline: 3px solid #a86681;
+            outline-offset: 3px;
+        }
+
+        .pisapp-user-dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            z-index: 1000;
+            width: 275px;
+            max-width: calc(100vw - 24px);
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+            color: #1f2937;
+        }
+
+        .pisapp-user-name {
+            font-size: 14px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .pisapp-user-email {
+            margin-top: 5px;
+            color: #64748b;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .pisapp-user-role {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #f4e8ed;
+            color: #4b1830;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .pisapp-user-divider {
+            height: 1px;
+            margin: 16px 0;
+            background: #e5e7eb;
+        }
+
+        .pisapp-user-logout {
+            display: block;
+            width: 100%;
+            padding: 11px 12px;
+            border: 0;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: #991b1b;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .pisapp-user-logout:hover {
+            background: #fef2f2;
+        }
+
+        .pisapp-login-link {
+            padding: 9px 13px;
+            border-radius: 8px;
+            background: #4b1830;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .pisapp-login-link:hover {
+            background: #682741;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .topbar-right .system-status {
+                display: none;
+            }
+        }
+
+/* ---------------------------------------------------------------------
+   Pantalla de acceso (resources/views/auth/login.blade.php)
+   --------------------------------------------------------------------- */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2937;
+}
+
+.login-page * {
+    box-sizing: border-box;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card {
+    padding: 32px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.login-card .brand {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.login-card .brand h1 {
+    margin: 0 0 8px 0;
+    color: #17233c;
+    font-size: 30px;
+}
+
+.login-card .brand p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.login-card .form-group {
+    margin-bottom: 18px;
+}
+
+.login-card .form-group label {
+    display: block;
+    margin-bottom: 7px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.login-card .form-control {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1f2937;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-card .form-control:focus {
+    border-color: #17233c;
+    box-shadow: 0 0 0 3px rgba(23, 35, 60, 0.08);
+}
+
+.login-card .remember-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: #4b5563;
+    font-size: 13px;
+}
+
+.login-card .remember-row input {
+    width: 16px;
+    height: 16px;
+}
+
+.login-card .btn-login {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #17233c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-card .btn-login:hover {
+    background: #223452;
+}
+
+.login-card .btn-login:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.login-card .error-box {
+    margin-bottom: 20px;
+    padding: 13px 15px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.login-card .error-box ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.login-page .footer-text {
+    margin-top: 20px;
+    color: #9ca3af;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ---------------------------------------------------------------------
+   Versión web: arranque, carga, errores y configuración pendiente
+   --------------------------------------------------------------------- */
+.pisapp-arranque,
+.pisapp-cargando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 40vh;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pisapp-arranque {
+    min-height: 100vh;
+}
+
+.pisapp-cargando::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid #e5e7eb;
+    border-top-color: #4b1830;
+    border-radius: 50%;
+    animation: pisapp-giro 0.8s linear infinite;
+}
+
+@keyframes pisapp-giro {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pisapp-error-page {
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 28px;
+    border: 1px solid #fecaca;
+    border-radius: 14px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.pisapp-error-page h2 {
+    margin: 0 0 10px;
+    color: #991b1b;
+}
+
+.pisapp-error-page p {
+    margin: 0 0 18px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.pisapp-setup ol {
+    margin: 0 0 14px;
+    padding-left: 20px;
+    color: #374151;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pisapp-setup code {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #f4e8ed;
+    color: #4b1830;
+    font-size: 12px;
+}
+
+.flash-message.flash-error {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.pisapp-form-errors {
+    margin-bottom: 18px;
+    padding: 13px 15px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 13px;
+}
+
+.pisapp-form-errors ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+button[data-busy='1'] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+@media print {
+    .sidebar,
+    .sidebar-backdrop,
+    .topbar,
+    .no-print {
+        display: none !important;
+    }
+}

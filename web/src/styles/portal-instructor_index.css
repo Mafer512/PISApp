@@ -1,0 +1,148 @@
+/* Extraído de resources/views/portal-instructor/index.blade.php */
+
+
+    .welcome-card {
+        padding: 22px;
+        margin-bottom: 24px;
+    }
+
+    .welcome-title {
+        margin: 0 0 6px;
+        color: #17233c;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+    .welcome-text {
+        margin: 0;
+        color: #6b7280;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .summary-grid {
+        margin-bottom: 28px;
+        display: grid;
+        grid-template-columns:
+            repeat(
+                4,
+                minmax(0, 1fr)
+            );
+        gap: 14px;
+    }
+
+    .summary-card {
+        padding: 18px;
+    }
+
+    .summary-number {
+        color: #17233c;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .summary-label {
+        margin-top: 5px;
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .course-section {
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        margin: 0 0 14px;
+        color: #17233c;
+        font-size: 17px;
+    }
+
+    .courses-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+        gap: 16px;
+    }
+
+    .course-card {
+        padding: 20px;
+    }
+
+    .course-card-header {
+        margin-bottom: 16px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+    }
+
+    .course-name {
+        margin-bottom: 5px;
+        color: #17233c;
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .course-group {
+        color: #6b7280;
+        font-size: 12px;
+    }
+
+    .course-data {
+        display: grid;
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .data-label {
+        margin-bottom: 4px;
+        color: #9ca3af;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .data-value {
+        color: #374151;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .course-footer {
+        padding-top: 15px;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    @media (max-width: 900px) {
+        .summary-grid {
+            grid-template-columns:
+                repeat(
+                    2,
+                    minmax(0, 1fr)
+                );
+        }
+
+        .courses-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 520px) {
+        .summary-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .course-data {
+            grid-template-columns: 1fr;
+        }
+    }

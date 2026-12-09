@@ -1,0 +1,43 @@
+/* Configuración y Mi cuenta (pantallas nuevas de la versión web; mismos colores institucionales) */
+.config-page { --primary: #4b1830; --primary-light: #682741; --border: #e5e7eb; --muted: #6b7280; color: #1f2937; }
+.config-page * { box-sizing: border-box; }
+.config-page .page-header { margin-bottom: 20px; }
+.config-page .page-header h2 { margin: 0 0 6px; color: var(--primary); font-size: 24px; font-weight: 800; }
+.config-page .page-header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.config-page .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.config-page .tab { padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: #374151; font-size: 13px; font-weight: 700; text-decoration: none; }
+.config-page .tab.active { border-color: var(--primary); background: var(--primary); color: #fff; }
+.config-page .card { margin-bottom: 20px; padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .03); }
+.config-page .card-title { margin: 0 0 6px; color: #17233c; font-size: 17px; font-weight: 800; }
+.config-page .card-help { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.config-page .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.config-page .field label { display: block; margin-bottom: 6px; color: #374151; font-size: 12px; font-weight: 700; }
+.config-page input[type="text"], .config-page input[type="email"], .config-page input[type="password"],
+.config-page input[type="number"], .config-page input[type="date"], .config-page select {
+    width: 100%; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 7px; background: #fff; color: #111827; font-size: 13px; }
+.config-page input:focus, .config-page select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(104, 39, 65, .12); }
+.config-page .is-invalid { border-color: #dc2626 !important; }
+.config-page .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.config-page .btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; border: 1px solid transparent; border-radius: 7px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.config-page .btn:disabled { opacity: .6; cursor: wait; }
+.config-page .btn-primary { background: var(--primary); color: #fff; }
+.config-page .btn-primary:hover { background: var(--primary-light); }
+.config-page .btn-secondary { border-color: #d1d5db; background: #fff; color: #374151; }
+.config-page .btn-small { padding: 6px 10px; font-size: 12px; }
+.config-page .btn-danger { border-color: #fecaca; background: #fff; color: #b91c1c; }
+.config-page .table-responsive { width: 100%; overflow-x: auto; }
+.config-page table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.config-page th { padding: 10px; border-bottom: 1px solid var(--border); background: #f9fafb; color: #374151; font-size: 12px; text-align: left; white-space: nowrap; }
+.config-page td { padding: 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.config-page .badge { display: inline-flex; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.config-page .badge-green { background: #dcfce7; color: #166534; }
+.config-page .badge-gray { background: #f3f4f6; color: #4b5563; }
+.config-page .badge-blue { background: #dbeafe; color: #1e40af; }
+.config-page .secondary { color: var(--muted); font-size: 12px; }
+.config-page .inline-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.config-page .inline-form input { width: auto; min-width: 110px; }
+.config-page .matrix input { width: 90px; text-align: right; }
+.config-page .empty-state { padding: 18px; color: var(--muted); font-size: 13px; text-align: center; }
+.config-page .notice { margin-bottom: 16px; padding: 12px 14px; border: 1px solid #fde68a; border-radius: 8px; background: #fffbeb; color: #92400e; font-size: 13px; line-height: 1.5; }
+.config-page details summary { cursor: pointer; font-weight: 700; font-size: 12px; color: var(--primary); }
+.config-page .narrow { max-width: 520px; }
