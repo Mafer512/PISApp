@@ -3,6 +3,6 @@
 // La clave publicable (anon) de Supabase es pública por diseño: la seguridad la aplican las reglas RLS.
 // Nunca coloque aquí la clave secreta (sb_secret_...) ni la service_role.
 window.PISAPP_CONFIG = window.PISAPP_CONFIG || {
-    supabaseUrl: '',
-    supabaseAnonKey: '',
+    supabaseUrl: 'https://wpzxyvqezipikfxkamzx.supabase.co',
+    supabaseAnonKey: 'sb_publishable_YeAr53WBPeCWrNgOSt-BqA_EFc92iDh',
 };

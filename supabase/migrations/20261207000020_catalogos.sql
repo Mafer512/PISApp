@@ -15,7 +15,7 @@ language sql stable security definer set search_path = public as $$
     where i.id = p_instructor_id
       -- Un instructor solo puede consultar su propio nombre; el administrador, cualquiera
       and (public.is_admin() or i.id = public.current_instructor_id())
-$;
+$$;
 
 -- Listado de instructores (InstructorController@index): origen, certificación actual y cursos autorizados
 create or replace view public.vista_instructores
