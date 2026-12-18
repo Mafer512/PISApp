@@ -1,7 +1,7 @@
 /* Extraído de resources/views/portal-instructor/layout.blade.php (solo el contenedor del portal) */
 .portal-instructor-page {
-            --primary: #4b1830;
-            --primary-light: #682741;
+            --primary: #163a6b;
+            --primary-light: #2f5ea8;
             --background: #f4f6f9;
             --card: #ffffff;
             --text: #1f2937;

@@ -21,9 +21,9 @@
             align-items: center;
             width: 42px;
             height: 42px;
-            border: 2px solid rgba(75, 24, 48, 0.12);
+            border: 2px solid rgba(22, 58, 107, 0.12);
             border-radius: 50%;
-            background: #4b1830;
+            background: #163a6b;
             color: #ffffff;
             font-size: 16px;
             font-weight: 800;
@@ -33,7 +33,7 @@
 
         .pisapp-user-avatar:hover,
         .pisapp-user-menu[open] .pisapp-user-avatar {
-            background: #682741;
+            background: #2f5ea8;
         }
 
         .pisapp-user-avatar:focus-visible {
@@ -74,8 +74,8 @@
             margin-top: 12px;
             padding: 6px 10px;
             border-radius: 20px;
-            background: #f4e8ed;
-            color: #4b1830;
+            background: #e9eff8;
+            color: #163a6b;
             font-size: 11px;
             font-weight: 800;
         }
@@ -107,7 +107,7 @@
         .pisapp-login-link {
             padding: 9px 13px;
             border-radius: 8px;
-            background: #4b1830;
+            background: #163a6b;
             color: #ffffff;
             font-size: 12px;
             font-weight: 700;
@@ -115,7 +115,7 @@
         }
 
         .pisapp-login-link:hover {
-            background: #682741;
+            background: #2f5ea8;
         }
 
         .topbar-right {
@@ -288,7 +288,7 @@
     width: 16px;
     height: 16px;
     border: 2px solid #e5e7eb;
-    border-top-color: #4b1830;
+    border-top-color: #163a6b;
     border-radius: 50%;
     animation: pisapp-giro 0.8s linear infinite;
 }
@@ -331,8 +331,8 @@
 .pisapp-setup code {
     padding: 1px 5px;
     border-radius: 4px;
-    background: #f4e8ed;
-    color: #4b1830;
+    background: #e9eff8;
+    color: #163a6b;
     font-size: 12px;
 }
 

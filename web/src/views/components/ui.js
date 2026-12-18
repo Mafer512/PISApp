@@ -14,7 +14,7 @@ export function pagination(result, path, query = {}) {
     const link = (page, label, disabled = false, active = false) =>
         disabled
             ? html`<span class="page-button" aria-disabled="true" style="opacity:.45;cursor:default">${label}</span>`
-            : html`<a class="page-button" href="${buildUrl(path, { ...query, page })}"${active ? raw(' aria-current="page" style="background:#4b1830;color:#fff;border-color:#4b1830"') : ''}>${label}</a>`;
+            : html`<a class="page-button" href="${buildUrl(path, { ...query, page })}"${active ? raw(' aria-current="page" style="background:#163a6b;color:#fff;border-color:#163a6b"') : ''}>${label}</a>`;
 
     const pages = [];
     const start = Math.max(1, result.page - 2);

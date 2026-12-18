@@ -24,7 +24,7 @@ const navLink = (href, label, iconName, active) =>
 
 const subLink = (href, label, active) =>
     html`<a href="${href}"${active ? raw(' aria-current="page"') : ''}
-        style="display:block; padding:9px 10px; color:#f6e7ee; text-decoration:none; font-size:13px; line-height:1.35; border-radius:7px;${active ? ' background:rgba(255,255,255,.12);' : ''}">${label}</a>`;
+        style="display:block; padding:9px 10px; color:#e6eefb; text-decoration:none; font-size:13px; line-height:1.35; border-radius:7px;${active ? ' background:rgba(255,255,255,.12);' : ''}">${label}</a>`;
 
 function sidebar() {
     const esInstructor = auth.esInstructor();
@@ -80,19 +80,14 @@ function sidebar() {
     return html`<aside class="sidebar" id="appSidebar" aria-label="Navegación principal">
         <a href="${esInstructor ? '#/portal-instructor' : '#/dashboard'}" class="sidebar-brand" aria-label="Ir al inicio de PISApp">
             <span class="brand-mark" aria-hidden="true">
-                <span class="brand-mark-line"></span>
-                <span class="brand-mark-text">PIS</span>
+                <svg viewBox="0 0 24 24"><path d="M21.5 4.2c.6-.6.6-1.5 0-2-.6-.5-1.4-.5-2 .1l-4.3 4.4L5.6 4.1 3.9 5.8l7.8 4.6-3.6 3.7-2.8-.4-1.3 1.3 3.3 2 2 3.3 1.3-1.3-.4-2.8 3.7-3.6 4.6 7.8 1.7-1.7-2.6-9.6 4.3-4.3Z" /></svg>
             </span>
             <span class="brand-copy">
                 <strong>PISApp</strong>
-                <small>Plataforma Integral de Seguridad</small>
+                <small>${esInstructor ? 'Portal del Instructor · AIFA' : 'Capacitación y seguridad del AIFA'}</small>
             </span>
         </a>
 
-        <div class="sidebar-context">
-            <span class="sidebar-context-label">${esInstructor ? 'INSTRUCTOR' : 'AIFA'}</span>
-            <span>${esInstructor ? 'Portal de capacitación' : 'Capacitación y seguridad aeroportuaria'}</span>
-        </div>
 
         <nav class="menu">${menu}</nav>
 
