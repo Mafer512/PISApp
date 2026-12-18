@@ -1,4 +1,6 @@
 // Punto de entrada — equivalente a routes/web.php + middleware auth / rol:administrador
+// Estilos base (antes public/css): pasan por Vite para llevar hash en el nombre y no quedar en caché
+import './styles/pisapp-ui.css';
 import './app.css';
 import { isConfigured } from './config.js';
 import { supabase } from './lib/supabase.js';
