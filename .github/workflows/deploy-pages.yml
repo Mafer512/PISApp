@@ -4,7 +4,8 @@ name: Publicar PISApp en GitHub Pages
 # https://mafer512.github.io/PISApp/
 #
 # Requisitos (una sola vez):
-#  - Settings → Pages → Source: "GitHub Actions".
+#  - Settings → Pages → Source: "GitHub Actions" (no "Deploy from a branch",
+#    que publicaría el README con Jekyll en lugar de la aplicación).
 #  - Settings → Secrets and variables → Actions → pestaña "Variables":
 #      SUPABASE_URL       = https://<proyecto>.supabase.co
 #      SUPABASE_ANON_KEY  = clave publicable (anon / sb_publishable_...)
