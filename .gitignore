@@ -36,3 +36,7 @@ Thumbs.db
 /storage/app/public/*
 !/storage/**/.gitkeep
 /bootstrap/cache/*.php
+
+# Respaldos de la base de datos (contienen datos personales: nunca subirlos)
+/PISApp_BASE_DATOS_*.sql
+*.dump

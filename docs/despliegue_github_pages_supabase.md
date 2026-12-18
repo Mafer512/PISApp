@@ -59,6 +59,10 @@ La aplicación Laravel original se conserva en el repositorio como referencia; l
 
 `instalar.sql` es solo para una instalación nueva (se detiene si PISApp ya está instalado). Cuando se agregue un archivo en `supabase/migrations/`, en una base ya instalada se corre **solo ese archivo** en el SQL Editor.
 
+| Archivo | Qué agrega |
+|---|---|
+| `20261218000001_importacion_mariadb.sql` | Columnas `fecha_emision` y `archivo_documento` de autorizaciones aeroportuarias, para importar el respaldo de la base MariaDB original sin perder datos. |
+
 Para regenerar el instalador después de cambiar migraciones o datos iniciales:
 
 ```bash
